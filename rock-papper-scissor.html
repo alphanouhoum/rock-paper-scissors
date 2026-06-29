@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Rock Paper Scissorss</title>
+    </head>
+    <style>
+        body{
+            font-family: 'Courier New', Courier, monospace;
+            margin: 20px;
+        }
+
+        .buttons button{
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            border-radius: 10px;
+        }
+
+        .choice-img{
+            width: 102px;
+            height: 104px;
+            transition: transform 0.2s ease;
+        }
+
+        .choice-img:hover{
+            transform: scale(1.1);
+            
+        }
+
+        .play-info{
+            display: flex;
+            align-items: center;
+        }
+
+        .result-img{
+            width: 50px;
+            height: 50px;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        #reset-button, #autoplay-button{
+            padding: 10px 20px;
+            border-radius: 10px;
+            background-color: #12121234;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #reset-button:hover, #autoplay-button:hover{
+            box-shadow: 0px 0px 10px #00000021;
+            background-color: #121212d0;
+        }
+
+        .order-div{
+            padding: 20px 0px;
+        }
+        
+    </style>
+    
+    <body>
+        <h2>
+            Rock Papers Scissorss Game !
+        </h2>
+        <div class="buttons">
+            <button onclick="play('Rock')"><img src="./assets/Rock.png" alt="Rock" class="choice-img"></button>
+            <button onclick="play('Paper')"><img src="./assets/Paper.png" alt="Paper" class="choice-img"></button>
+            <button onclick="play('Scissors')"><img src="./assets/Scissors.png" alt="Scissors" class="choice-img"></button>
+        </div>
+        <p class="result"></p>
+        <p class="play-info"></p>
+        <p id="score-info">
+            Wins: 0 | Lose: 0 | Ties: 0
+        </p>
+        <button id="reset-button" onclick="resetScore()">Reset Score</button>
+        <button id="autoplay-button" onclick="autoPlay()">Auto Play</button>
+
+        <script>
+            const data = {
+                win:0,
+                lose:0,
+                ties:0
+            };
+
+            const scoreElement = document.querySelector("#score-info");
+            const p1 = document.querySelector('.result');
+            const p2 = document.querySelector('.play-info');
+
+            function computerPlay(){
+                const randomNumber = Math.random();
+                if (randomNumber < 1/3){
+                    return 'Rock';
+                }
+                else if(randomNumber < 2/3){
+                    return 'Paper';
+                }
+
+                return 'Scissors'
+            }
+
+            function play(choice){
+                const computerChoice = computerPlay();
+                console.log('The computer choose ' + computerChoice);
+
+                let result = "";
+
+                if (computerChoice === choice){
+                    result = 'Tie'
+                    data.ties++;
+                }
+
+                if(computerChoice === 'Rock'){
+                    if (choice === 'Scissors'){
+                        result = 'You loose';
+                        data.lose++;
+                    }
+                    if (choice === 'Paper'){
+                        result = 'You Win';
+                        data.win++;
+                    }
+                }
+
+                else if(computerChoice === 'Scissors'){
+                    if (choice === 'Paper'){
+                        result = 'You loose';
+                        data.lose++;
+                    }
+                    if (choice === 'Rock'){
+                        result = 'You Win';
+                        data.win++;
+                    }
+                }
+
+                else if(computerChoice === 'Paper'){
+                    if (choice === 'Rock'){
+                        result = 'You loose';
+                        data.lose++;
+                    }
+                    if (choice === 'Scissors'){
+                        result = 'You Win';
+                        data.win++;
+                    }
+                }
+                updateData();
+
+                p1.innerHTML = result;
+                p2.innerHTML = `You <img src="./assets/${choice}.png" alt="${choice}" class="result-img">
+                    Computer <img src="./assets/${computerChoice}.png" alt="${computerChoice}" class="result-img">
+                `;
+                
+
+            }
+            function updateData(){
+                scoreElement
+                    .innerText = `Wins: ${data.win} | Lose: ${data.lose} | Ties: ${data.ties}`;
+            }
+
+            function resetScore(){
+                data.win = 0;
+                data.ties = 0;
+                data.lose = 0;
+                p1.innerHTML = '';
+                p2.innerHTML = '';
+                updateData()
+            }
+
+            let isAutoPlay = false;
+
+            let intervalId;
+            function autoPlay(){
+                if(!isAutoPlay){
+                    intervalId =setInterval(
+                        function (){
+                            play(computerPlay());
+                        }, 3000
+                    )
+
+                    isAutoPlay = true;
+                }else{
+                    clearInterval(intervalId);
+                    isAutoPlay = false;
+                }
+            }
+
+
+        </script>
+    </body>
+</html>
+
